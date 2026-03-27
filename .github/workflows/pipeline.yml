@@ -1,0 +1,19 @@
+name: Docker Web Pipeline
+
+on:
+  push:
+    branches: ["master"]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Clonar repo
+        uses: actions/checkout@v3
+
+      - name: Build Docker
+        run: docker build -t mi-web .
+
+      - name: Run container
+        run: docker -d run mi-web
